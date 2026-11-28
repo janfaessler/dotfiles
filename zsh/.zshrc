@@ -8,6 +8,7 @@ plugins=(
 	zsh-syntax-highlighting	
 	macos
 	sublime
+	brew
 )
 
 source $ZSH/oh-my-zsh.sh
@@ -20,7 +21,7 @@ export EDITOR='subl -w'
 export PATH=/Users/janfassler/.opencode/bin:$PATH
 
 # ================= ALIAS ===================
-alias ls="eza --no-filesize --long --color=always --icons=always --no-user" 
+alias ls="eza --long --color=always --icons=always --no-user" 
 
 # ====================== FZF conf ======================
 # Set up FZF key bindings and fuzzy completion
@@ -46,3 +47,4 @@ eval "$(zoxide init zsh)" # zoxide
 # brew installations
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source $(brew --prefix)/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
