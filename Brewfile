@@ -22,10 +22,6 @@ brew "neovim"
 brew "ripgrep"          # telescope live_grep
 brew "tree-sitter-cli"  # nvim-treesitter parsers
 
-# Monitors with configs here (.config/btop, .config/htop)
-brew "btop"
-brew "htop"
-
 # Terminal, font, editor
 cask "iterm2"                  # .iterm2 shell integration
 cask "font-0xproto-nerd-font"  # icons in eza, tmux, nvim
