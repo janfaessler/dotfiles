@@ -1,5 +1,9 @@
 # ====================== Oh My Zsh ======================
 export ZSH="$HOME/.oh-my-zsh"
+export ZSH_COMPDUMP="$HOME/.cache/zsh/.zcompdump-${HOST}-${ZSH_VERSION}"
+export HISTFILE="$HOME/.local/state/zsh/history"
+export SHELL_SESSION_DIR="$HOME/.local/state/zsh/sessions"
+export SHELL_SESSION_FILE="$SHELL_SESSION_DIR/$TERM_SESSION_ID"
 
 ZSH_THEME="apple"
 
@@ -21,7 +25,7 @@ export EDITOR='subl -w'
 export PATH=/Users/janfassler/.opencode/bin:$PATH
 
 # ================= ALIAS ===================
-alias ls="eza --long --color=always --icons=always --no-user" 
+alias ls="eza --long --color=always --icons=always" 
 
 # ====================== FZF conf ======================
 # Set up FZF key bindings and fuzzy completion
@@ -40,7 +44,7 @@ export FZF_ALT_C_OPTS="--preview 'eza --icons=always --tree --color=always {} | 
 export FZF_TMUX_OPTS=" -p90%,70% "  
 
 # ================ Initializers and Sources ==============
-source ~/scripts/fzf-git.sh # fzf git
+source ~/.scripts/fzf-git.sh # fzf git
 
 eval "$(zoxide init zsh)" # zoxide
 
@@ -48,3 +52,5 @@ eval "$(zoxide init zsh)" # zoxide
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source $(brew --prefix)/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+
+test -e /Users/janfassler/.iterm2_shell_integration.zsh && source /Users/janfassler/.iterm2_shell_integration.zsh || true
