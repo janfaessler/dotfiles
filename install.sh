@@ -37,11 +37,13 @@ defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile -bool true
 defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile_selection -int 2
 
-step "iTerm2 shell integration"
-# Copied from the installed app (the download on iterm2.com is older); iTerm2 keeps it updated itself.
-ITERM_ZSH=/Applications/iTerm.app/Contents/Resources/iterm2_shell_integration.zsh
-if [ -f "$ITERM_ZSH" ]; then
-  [ -f "$HOME/.iterm2_shell_integration.zsh" ] || cp "$ITERM_ZSH" "$HOME/.iterm2_shell_integration.zsh"
+step "iTerm2 shell integration and utilities (imgcat, it2copy, …)"
+# Copied from the installed app (the download on iterm2.com is older); iTerm2 keeps them updated itself.
+# The shell integration also creates ~/.iterm2/bin on first start.
+ITERM_RES=/Applications/iTerm.app/Contents/Resources
+if [ -f "$ITERM_RES/iterm2_shell_integration.zsh" ]; then
+  [ -f "$HOME/.iterm2_shell_integration.zsh" ] || cp "$ITERM_RES/iterm2_shell_integration.zsh" "$HOME/.iterm2_shell_integration.zsh"
+  mkdir -p "$HOME/.iterm2" && cp -Rn "$ITERM_RES/utilities/." "$HOME/.iterm2/"
 else
   echo "!! iTerm2 not found, skipping shell integration"
 fi

@@ -10,7 +10,8 @@ git clone git@github.com:janfaessler/dotfiles.git ~/dotfiles
 ```
 
 The script is safe to run again. It installs Homebrew and the `Brewfile`, Oh My Zsh and TPM,
-links everything with `stow .`, points iTerm2 at `iterm2/` and turns on the secret scan.
+links everything with `stow .`, points iTerm2 at `iterm2/`, copies iTerm2's shell integration
+and utilities from the app and turns on the secret scan.
 Restart iTerm2 afterwards.
 
 ## Day to day
