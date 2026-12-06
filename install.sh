@@ -30,5 +30,12 @@ step "tmux plugins (TPM)"
 [ -d "$HOME/.tmux/plugins/tpm" ] || git clone --depth 1 https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
 "$HOME/.tmux/plugins/tpm/bin/install_plugins"
 
+step "iTerm2 settings from $DOTFILES/iterm2"
+# Takes effect the next time iTerm2 starts; changes are saved back to the folder automatically.
+defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$DOTFILES/iterm2"
+defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
+defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile -bool true
+defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile_selection -int 2
+
 step "Done"
 echo "Machine-specific settings go in ~/.zshrc.local (not in git). Open a new terminal."
