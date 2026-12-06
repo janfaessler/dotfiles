@@ -51,5 +51,8 @@ fi
 step "Secret scan before every commit (gitleaks)"
 git -C "$DOTFILES" config core.hooksPath .githooks
 
+step "macOS settings"
+"$DOTFILES/macos.sh"
+
 step "Done"
 echo "Machine-specific settings go in ~/.zshrc.local (not in git). Open a new terminal."

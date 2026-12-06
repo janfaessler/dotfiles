@@ -9,3 +9,4 @@
 ^/\.stow-local-ignore
 ^/iterm2
 ^/\.githooks
+^/macos\.sh
