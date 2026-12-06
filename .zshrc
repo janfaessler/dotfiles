@@ -23,7 +23,7 @@ source $ZSH/oh-my-zsh.sh
 
 
 #============ Editors ===========
-export EDITOR='subl -w'
+export EDITOR='nvim'
 
 #============  opencode ===========
 export PATH="$HOME/.opencode/bin:$PATH"

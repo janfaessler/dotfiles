@@ -37,5 +37,17 @@ defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile -bool true
 defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile_selection -int 2
 
+step "iTerm2 shell integration"
+# Copied from the installed app (the download on iterm2.com is older); iTerm2 keeps it updated itself.
+ITERM_ZSH=/Applications/iTerm.app/Contents/Resources/iterm2_shell_integration.zsh
+if [ -f "$ITERM_ZSH" ]; then
+  [ -f "$HOME/.iterm2_shell_integration.zsh" ] || cp "$ITERM_ZSH" "$HOME/.iterm2_shell_integration.zsh"
+else
+  echo "!! iTerm2 not found, skipping shell integration"
+fi
+
+step "Secret scan before every commit (gitleaks)"
+git -C "$DOTFILES" config core.hooksPath .githooks
+
 step "Done"
 echo "Machine-specific settings go in ~/.zshrc.local (not in git). Open a new terminal."

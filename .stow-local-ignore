@@ -8,3 +8,4 @@
 ^/install\.sh
 ^/\.stow-local-ignore
 ^/iterm2
+^/\.githooks

@@ -13,6 +13,7 @@ brew "zoxide"
 # Dotfiles and git
 brew "git"
 brew "stow"
+brew "gitleaks"  # .githooks/pre-commit secret scan
 
 # tmux (.tmux.conf)
 brew "tmux"
@@ -25,4 +26,9 @@ brew "tree-sitter-cli"  # nvim-treesitter parsers
 # Terminal, font, editor
 cask "iterm2"                  # .iterm2 shell integration
 cask "font-0xproto-nerd-font"  # icons in eza, tmux, nvim
-cask "sublime-text"            # EDITOR='subl -w', Oh My Zsh sublime plugin
+cask "sublime-text"            # Oh My Zsh sublime plugin
+
+# Tools I use that no config depends on
+brew "lazygit"
+brew "tlrc"   # tldr pages
+brew "tree"
