@@ -1,0 +1,9 @@
+\.git
+\.gitignore
+\.gitmodules
+\.DS_Store
+^/README.*
+^/LICENSE.*
+^/Brewfile.*
+^/install\.sh
+^/\.stow-local-ignore

@@ -7,9 +7,13 @@ export SHELL_SESSION_FILE="$SHELL_SESSION_DIR/$TERM_SESSION_ID"
 
 ZSH_THEME="apple"
 
+BREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
+
+# zsh-autocomplete must load before Oh My Zsh runs compinit
+source "$BREW_PREFIX/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
+
 plugins=(
 	git
-	zsh-syntax-highlighting	
 	macos
 	sublime
 	brew
@@ -22,7 +26,7 @@ source $ZSH/oh-my-zsh.sh
 export EDITOR='subl -w'
 
 #============  opencode ===========
-export PATH=/Users/janfassler/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 
 # ================= ALIAS ===================
 alias ls="eza --long --color=always --icons=always" 
@@ -48,9 +52,13 @@ source ~/.scripts/fzf-git.sh # fzf git
 
 eval "$(zoxide init zsh)" # zoxide
 
-# brew installations
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source $(brew --prefix)/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+# ============ Machine-specific settings (not in git) ============
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
-test -e /Users/janfassler/.iterm2_shell_integration.zsh && source /Users/janfassler/.iterm2_shell_integration.zsh || true
+# brew installations
+source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+
+test -e "$HOME/.iterm2_shell_integration.zsh" && source "$HOME/.iterm2_shell_integration.zsh" || true
+
+# must stay the last line: zsh-syntax-highlighting wraps everything loaded before it
+source "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
