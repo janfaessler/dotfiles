@@ -9,10 +9,19 @@ git clone git@github.com:janfaessler/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-The script is safe to run again. It installs Homebrew and the `Brewfile`, Oh My Zsh and TPM,
-links everything with `stow .`, points iTerm2 at `iterm2/`, copies iTerm2's shell integration
-and utilities from the app, turns on the secret scan and applies the macOS settings in `macos.sh`.
-Restart iTerm2 afterwards.
+The script shows a menu of parts (all selected); type numbers to switch parts off, Enter to install.
+Without the menu: `install.sh zsh tmux` (only these), `install.sh --all`, `install.sh --list`.
+
+| Part | What it does |
+|---|---|
+| `brew` | Homebrew and the `Brewfile` (also brings stow, tmux, Neovim, iTerm2) |
+| `zsh` | Oh My Zsh; links `.zshrc`, `.zprofile`, `.scripts` |
+| `tmux` | links `.tmux.conf`, installs TPM and its plugins |
+| `nvim` · `git` · `tools` | link `.config/nvim` · `.config/git` · `.config/btop` + `.config/htop` |
+| `iterm2` | points iTerm2 at `iterm2/`, copies its shell integration and utilities from the app |
+| `macos` | macOS settings and keyboard shortcuts in `macos.sh` |
+
+The secret scan is always turned on. The script is safe to run again. Restart iTerm2 afterwards.
 
 ## Day to day
 

@@ -1,5 +1,3 @@
-# Only what the configs in this repo need.
-
 # Shell (.zshrc)
 brew "zsh-autocomplete"
 brew "zsh-autosuggestions"
@@ -28,7 +26,7 @@ cask "iterm2"                  # .iterm2 shell integration
 cask "font-0xproto-nerd-font"  # icons in eza, tmux, nvim
 cask "sublime-text"            # Oh My Zsh sublime plugin
 
-# Tools I use that no config depends on
+# Tools
 brew "lazygit"
 brew "tlrc"   # tldr pages
 brew "tree"
