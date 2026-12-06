@@ -48,6 +48,7 @@ export FZF_ALT_C_OPTS="--preview 'eza --icons=always --tree --color=always {} | 
 export FZF_TMUX_OPTS=" -p90%,70% "  
 
 # ================ Initializers and Sources ==============
+source <(fzf --zsh) # fzf key bindings: Ctrl-T, Alt-C, Ctrl-R
 source ~/.scripts/fzf-git.sh # fzf git
 
 eval "$(zoxide init zsh)" # zoxide
