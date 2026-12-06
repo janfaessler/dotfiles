@@ -13,7 +13,7 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 step "Packages from Brewfile"
-# App Store entries (mas) need you to be signed in to the App Store; failures there do not stop the script.
+# Failures here (e.g. one package) do not stop the script.
 brew bundle --file="$DOTFILES/Brewfile" || echo "!! brew bundle reported problems (see above), continuing"
 
 step "Oh My Zsh"
