@@ -33,10 +33,6 @@ mkdir -p "$HOME/Screenshots"
 defaults write com.apple.screencapture location -string "$HOME/Screenshots"
 
 # --- Keyboard shortcuts ---
-# Menu shortcuts (all apps): @ = Cmd, ~ = Option, ^ = Ctrl, $ = Shift
-defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add "Move to LG HDR 4K" '@~^$/'   # ⌃⌥⇧⌘/
-
-# System shortcuts (System Settings → Keyboard → Keyboard Shortcuts).
 # hotkey <id> <char> <keycode> <modifiers>  — values read from com.apple.symbolichotkeys.
 # Modifier bits: ⇧ 131072, ⌃ 262144, ⌥ 524288, ⌘ 1048576, numpad 2097152, fn/arrows 8388608.
 hotkey() {
